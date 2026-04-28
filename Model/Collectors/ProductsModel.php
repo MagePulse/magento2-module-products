@@ -25,7 +25,7 @@ use Magento\Catalog\Model\Product\Attribute\Source\Status;
 use Magento\Catalog\Model\Product\Visibility;
 use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
 use Magento\Catalog\Model\ResourceModel\Product\CollectionFactory as ProductCollectionFactory;
-use Magento\CatalogInventory\Model\ResourceModel\Stock\Item\CollectionFactory as StockCollectionFactory;
+use Magento\Framework\App\ResourceConnection;
 use MagePulse\Collector\Model\Collectors\CollectorInterface;
 
 class ProductsModel implements CollectorInterface
@@ -33,7 +33,7 @@ class ProductsModel implements CollectorInterface
     public function __construct(
         private readonly ProductCollectionFactory $productCollectionFactory,
         private readonly CategoryCollectionFactory $categoryCollectionFactory,
-        private readonly StockCollectionFactory $stockCollectionFactory
+        private readonly ResourceConnection $resourceConnection
     ) {
     }
 
@@ -73,10 +73,13 @@ class ProductsModel implements CollectorInterface
 
     private function getOutOfStockCount(): int
     {
-        $collection = $this->stockCollectionFactory->create();
-        $collection->addFieldToFilter('is_in_stock', 0);
-        $collection->addFieldToFilter('manage_stock', 1);
-        return (int) $collection->getSize();
+        $connection = $this->resourceConnection->getConnection();
+        $table = $this->resourceConnection->getTableName('cataloginventory_stock_item');
+        $select = $connection->select()
+            ->from($table, ['COUNT(*)'])
+            ->where('is_in_stock = ?', 0)
+            ->where('manage_stock = ?', 1);
+        return (int) $connection->fetchOne($select);
     }
 
     private function getTotalCategories(): int
