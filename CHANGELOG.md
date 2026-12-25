@@ -1,3 +1,13 @@
+## [0.1.2](https://github.com/MagePulse/magento2-module-products/compare/v0.1.1...v0.1.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* declare the PHP 8.1 minimum in composer.json ([ad880c8](https://github.com/MagePulse/magento2-module-products/commit/ad880c8d0a309e7f6ef05aee4b5a4656a6234b63))
+* keep development files out of the Composer dist ([e73791f](https://github.com/MagePulse/magento2-module-products/commit/e73791ff4380f7caaddfc1580152b6294099c069))
+
+
+
 ## [0.1.1](https://github.com/MagePulse/magento2-module-products/compare/v0.1.0...v0.1.1) (2026-04-28)
 
 
